@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>40 Revenge Channels Strategy</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .dashboard {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .header h1 {
+            color: #2c3e50;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #e74c3c, #c0392b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .header .date {
+            color: #7f8c8d;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .stat-card.oxylabs { background: linear-gradient(135deg, #8e44ad, #9b59b6); }
+        .stat-card.vpn { background: linear-gradient(135deg, #27ae60, #2ecc71); }
+        .stat-card.proxy { background: linear-gradient(135deg, #e67e22, #f39c12); }
+        .stat-card.mobile { background: linear-gradient(135deg, #3498db, #2980b9); }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            display: block;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        .demographics-overview {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .demographics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .demo-card {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid;
+        }
+        
+        .demo-card.young-female { border-left-color: #e91e63; }
+        .demo-card.young-male { border-left-color: #2196f3; }
+        .demo-card.old-man { border-left-color: #795548; }
+        .demo-card.old-female { border-left-color: #9c27b0; }
+        
+        .channel-group {
+            margin-bottom: 40px;
+            border: 2px solid;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+        
+        .channel-group.oxylabs { border-color: #8e44ad; }
+        .channel-group.vpn { border-color: #27ae60; }
+        .channel-group.proxy { border-color: #e67e22; }
+        .channel-group.mobile { border-color: #3498db; }
+        
+        .group-header {
+            padding: 20px;
+            color: white;
+            font-weight: bold;
+            font-size: 1.3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .group-header.oxylabs { background: linear-gradient(135deg, #8e44ad, #9b59b6); }
+        .group-header.vpn { background: linear-gradient(135deg, #27ae60, #2ecc71); }
+        .group-header.proxy { background: linear-gradient(135deg, #e67e22, #f39c12); }
+        .group-header.mobile { background: linear-gradient(135deg, #3498db, #2980b9); }
+        
+        .channels-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 20px;
+            padding: 20px;
+            background: #f8f9fa;
+        }
+        
+        .channel-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            border-left: 4px solid;
+            transition: transform 0.2s ease;
+        }
+        
+        .channel-card:hover {
+            transform: translateY(-2px);
+        }
+        
+        .channel-card.oxylabs { border-left-color: #8e44ad; }
+        .channel-card.vpn { border-left-color: #27ae60; }
+        .channel-card.proxy { border-left-color: #e67e22; }
+        .channel-card.mobile { border-left-color: #3498db; }
+        
+        .channel-name {
+            font-weight: bold;
+            font-size: 1.1rem;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .channel-details {
+            font-size: 0.9rem;
+            color: #7f8c8d;
+            margin-bottom: 15px;
+        }
+        
+        .target-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .target-badge.young-female { background: #e91e63; color: white; }
+        .target-badge.young-male { background: #2196f3; color: white; }
+        .target-badge.old-man { background: #795548; color: white; }
+        .target-badge.old-female { background: #9c27b0; color: white; }
+        
+        .schedule-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            padding: 8px;
+            background: #ecf0f1;
+            border-radius: 5px;
+            font-size: 0.85rem;
+        }
+        
+        .date-badge {
+            background: #34495e;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+        .video-info {
+            display: flex;
+            gap: 10px;
+            margin: 10px 0;
+        }
+        
+        .video-badge {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+        .video-badge.long { background: #e74c3c; color: white; }
+        .video-badge.short { background: #9b59b6; color: white; }
+        
+        .content-focus {
+            background: #e8f5e8;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 10px;
+            font-size: 0.85rem;
+            border-left: 3px solid #27ae60;
+        }
+        
+        .summary-table {
+            margin-top: 40px;
+            overflow-x: auto;
+        }
+        
+        .summary-table table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .summary-table th, .summary-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #ecf0f1;
+        }
+        
+        .summary-table th {
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            color: white;
+            font-weight: bold;
+        }
+        
+        .summary-table tbody tr:hover {
+            background: #f8f9fa;
+        }
+        
+        .total-row {
+            background: #ecf0f1;
+            font-weight: bold;
+        }
+        
+        @media (max-width: 768px) {
+            .dashboard {
+                padding: 20px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .channels-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard">
+        <div class="header">
+            <h1>🔥 40 Revenge Channels Strategy Dashboard</h1>
+            <div class="date">📅 Starting: August 19, 2025 | Today: August 19, 2025</div>
+        </div>
+        
+        <div class="stats-grid">
+            <div class="stat-card oxylabs">
+                <span class="stat-number">10</span>
+                <span class="stat-label">Oxylabs Revenge Channels</span>
+            </div>
+            <div class="stat-card vpn">
+                <span class="stat-number">10</span>
+                <span class="stat-label">VPN Revenge Channels</span>
+            </div>
+            <div class="stat-card proxy">
+                <span class="stat-number">15</span>
+                <span class="stat-label">Proxy Revenge Channels</span>
+            </div>
+            <div class="stat-card mobile">
+                <span class="stat-number">6</span>
+                <span class="stat-label">Mobile Revenge Channels</span>
+            </div>
+        </div>
+        
+        <div class="demographics-overview">
+            <h2 style="color: #2c3e50; margin-bottom: 15px;">🎯 Target Demographics Distribution</h2>
+            <div class="demographics-grid">
+                <div class="demo-card young-female">
+                    <strong>👩 Young Female Channels</strong><br>
+                    Oxylabs: 3 | VPN: 3 | Proxy: 3 | Mobile: 2<br>
+                    <strong>Total: 11 channels</strong>
+                </div>
+                <div class="demo-card young-male">
+                    <strong>👨 Young Male Channels</strong><br>
+                    Oxylabs: 3 | VPN: 3 | Proxy: 3 | Mobile: 2<br>
+                    <strong>Total: 11 channels</strong>
+                </div>
+                <div class="demo-card old-man">
+                    <strong>👴 Old Man Channels</strong><br>
+                    Oxylabs: 4 | VPN: 4 | Proxy: 7 | Mobile: 2<br>
+                    <strong>Total: 17 channels</strong>
+                </div>
+                <div class="demo-card old-female">
+                    <strong>👵 Old Female Channels</strong><br>
+                    Proxy: 1<br>
+                    <strong>Total: 1 channel</strong>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Oxylabs Channels -->
+        <div class="channel-group oxylabs">
+            <div class="group-header oxylabs">
+                <span>🟣 Oxylabs Revenge Channels (10 Total)</span>
+                <span>Launch: Aug 20</span>
+            </div>
+            <div class="channels-grid">
+                <!-- Young Female Channels (3) -->
+                <div class="channel-card oxylabs">
+                    <div class="channel-name">Oxylabs Revenge C1</div>
+                    <div class="target-badge young-female">👩 Young Female</div>
+                    <div class="channel-details">Category: Revenge Stories | Status: Ready</div>
+                    <div class="schedule-item">
+                        <span>Official Launch (First Upload):</span>
+                        <span class="date-badge">Aug 20</span>
+                    </div>
+                    <div class="video-info">
+                        <span class="video-badge long">2 videos/day × 1hr each</span>
+                    </div>
+                    <div class="content-focus">
+                        <strong>Content Focus:</strong> Female workplace revenge, toxic friendship betrayals, romantic triangles, social media sabotage, sister rivalries, beauty industry drama
+                    </div>
+                </div>
+                
+                <div class="channel-card oxylabs">
+                    <div class="channel-name">Oxylabs Revenge C2</div>
+                    <div class="target-badge young-female">👩 Young Female</div>
+                    <div class="channel-details">Category: Revenge Stories | Status: Ready</div>
+                    <div class="schedule-item">
+                        <span>Official Launch (First Upload):</span>
+                        <span class="date-badge">Aug 20</span>
+                    </div>
+                    <div class="video-info">
+                        <span class="video-badge long">2 videos/day × 1hr each</span>
+                    </div>
+                    <div class="content-focus">
+                        <strong>Content Focus:</strong> College sorority drama, influencer betrayals, fashion industry revenge, cheating boyfriend stories, family inheritance disputes
+                    </div>
+                </div>
+                
+                <div class="channel-card oxylabs">
+                    <div class="channel-name">Oxylabs Revenge C3</div>
+                    <div class="target-badge young-female">👩 Young Female</div>
+                    <div class="channel-details">Category: Revenge Stories | Status: Ready</div>
+                    <div class="schedule-item">
+                        <span>Official Launch (First Upload):</span>
+                        <span class="date-badge">Aug 20</span>
+                    </div>
+                    <div class="video-info">
+                        <span class="video-badge long">2 videos/day × 1hr each</span>
+                    </div>
+                    <div class="content-focus">
+                        <strong>Content Focus:</strong> Best friend backstabbing, wedding sabotage, dating app revenge, mean girl comebacks, mother-daughter conflicts
+                    </div>
+                </div>
+                
+                <!-- Young Male Channels (3) -->
+                <div class="channel-card oxylabs">
+                    <div class="channel-name">Oxylabs Revenge C4</div>
+                    <div class="target-badge young-male">👨 Young Male</div>
+                    <div class="channel-details">Category: Revenge Stories | Status: Ready</div>
+                    <div class="schedule-item">
+                        <span>Official Launch (First Upload):</span>
+                        <span class="date-badge">Aug 20</span>
+                    </div>
+                    <div class="video-info">
+                        <span class="video-badge short">2 videos/day × 20min each</span>
+                    </div>
+                    <div class="content-focus">
+                        <strong>Content Focus:</strong> Gym rivalries, sports team betrayals, gaming clan drama, tech startup backstabbing, college fraternity revenge
+                    </div>
+                </div>
+                
+                <div class="channel-card oxylabs">
+                    <div class="channel-name">Oxylabs Revenge C5</div>
+                    <div class="target-badge young-male">👨 Young Male</div>
+                    <div class="channel-details">Category: Revenge Stories | Status: Ready</div>
+                    <div class="schedule-item">
+                        <span>Official Launch (First Upload):</span>
+                        <span class="date-badge">Aug 20</span>
+                    </div>
+                    <div class="video-info">
+                        <span class="video-badge short">2 videos/day × 20min each</span>
+                    </div>
+                    <div class="content-focus">
+                        <strong>Content Focus:</strong> Brotherhood betrayals, esports tournament sabotage, workplace competition, cheating girlfriend revenge, military unit conflicts
+                    </div>
+                </div>
+                
+                <div class="channel-card oxylabs">
+                    <div class="channel-name">Oxylabs Revenge C6</div>
+                    <div class="target-badge young-male">👨 Young Male</div>
+                    <div class="channel-details">Category: Revenge Stories | Status: Ready</div>
+                    <div class="schedule-item">
+                        <span>Official Launch (First Upload):</span>
+                        <span class="date-badge">Aug 20</span>
+                    </div>
+                    <div class="video-info">
+                        <span class="video-badge long">1 video/day × 1hr each</span>
+                    </div>
+                    <div class="content-focus">
+                        <strong>Content Focus:</strong> Business partner fraud, career sabotage, band member betrayals, roommate revenge, social circle exclusion
+                    </div>
+                </div>
+                
+                <!-- Old Man Channels (4) -->
+                <div class="channel-card oxylabs">
+                    <div class="channel-name">Oxylabs Revenge C7</div>
+                    <div class="target-badge old-man">👴 Old Man</div>
+                    <div class="channel-details">Category: Revenge Stories | Status: Ready</div>
+                    <div class="schedule-item">
+                        <span>Official Launch (First Upload):</span>
+                        <span class="date-badge">Aug 20</span>
+                    </div>
+                    <div class="video-info">
+                        <span class="video-badge long">1 video/day × 1hr each</span>
+                    </div>
+                    <div class="content-focus">
+                        <strong>Content Focus:</strong> Retirement fund theft, business partner betrayals, property disputes, investment scams, corporate backstabbing
+                    </div>
+                </div>
+                
+                <div class="channel-card oxylabs">
+                    <div class="channel-name">Oxylabs Revenge C8</div>
+                    <div class="target-badge old-man">👴 Old Man</div>
+                    <div class="channel-details">Category: Revenge Stories | Status: Ready</div>
+                    <div class="schedule-item">
+                        <span>Official Launch (First Upload):</span>
+                        <span class="date-badge">Aug 20</span>
+                    </div>
+                    <div class="video-info">
+                        <span class="video-badge long">1 video/day × 1hr each</span>
+                    </div>
+                    <div class="content-focus">
+                        <strong>Content Focus:</strong> Divorce betrayals, custody battles, alimony revenge, midlife crisis affairs, marriage counselor manipulation
+                    </div>
+                </div>
+                
+                <div class="channel-card oxylabs">
+                    <div class="channel-name">Oxylabs Revenge C9</div>
+                    <div class="target-badge old-man">👴 Old Man</div>
+                    <div class="channel-details">Category: Revenge Stories | Status: Ready</div>
+                    <div class="schedule-item">
+                        <span>Official Launch (First Upload):</span>
+                        <span class="date-badge">Aug 20</span>
+                    </div>
+                    <div class="video-info">
+                        <span class="video-badge short">1 video/day × 20min each</span>
+                    </div>
+                    <div class="content-focus">
+                        <strong>Content Focus:</strong> Neighbor wars, homeowner association drama, community politics, church betrayals, old friend backstabbing
+                    </div>
+                </div>
+                
+                <div class="channel-card oxylabs">
+                    <div class="channel-name">Oxylabs Revenge C10</div>
+                    <div class="target-badge old-man">👴 Old Man</div>
+                    <div class="channel-details">Category: Revenge Stories | Status: Ready</div>
+                    <div class="schedule-item">
+                        <span>Official Launch (First Upload):</span>
+                        <span class="date-badge">Aug 20</span>
+                    </div>
+                    <div class="video-info">
+                        <span class="video-badge short">1 video/day × 20min each</span>
+                    </div>
+                    <div class="content-focus">
+                        <strong>Content Focus:</strong> Professional jealousy, mentor betrayals, industry blacklisting, pension fraud, elder abuse revenge
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- VPN Channels -->
+        <div class="channel-group vpn">
+            <div class="group-header vpn">
+                <span>🟢 VPN Revenge Channels (10 Total)</span>
+                <span>Launch: Aug 20</span>
+            </div>
+            <div class="channels-grid">
+                <!-- Young Female Channels (3) -->
+                <div class="channel-card vpn">
+                    <div class="channel-name">VPN Revenge C1</div>
+                    <div class="target-badge young-female">👩 Young Female</div>
+                    <div class="channel-details">Category: Revenge Stories | Status: Ready</div>
+                    <div class="schedule-item">
+                        <span>Official Launch (First Upload):</span>
+                        <span class="date-badge">Aug 20</span>
+                    </div>
+                    <div class="video-info">
+                        <span class="video-badge long">2 videos/day × 1hr each</span>
+                    </div>
+                    <div class="content-focus">
+                        <strong>Content Focus:</strong> Social media influencer drama, beauty guru betrayals, fitness community rivalries, fashion blogger wars
+                    </div>
+                </div>
+                
+                <div class="channel-card vpn">
+                    <div class="channel-name">VPN Revenge C2</div>
+                    <div class="target-badge young-female">👩 Young Female</div>
+                    <div class="channel-details">Category: Revenge Stories | Status: Ready</div>
+                    <div class="schedule-item">
+                        <span>Official Launch (First Upload):</span>
+                        <span class="date-badge">Aug 20</span>
+                    </div>
+                    <div class="video-info">
+                        <span class="video-badge long">2 videos/day × 1hr each</span>
+                    </div>
+                    <div class="content-focus">
+                        <strong>Content Focus:</strong> College roommate revenge, study group betrayals, scholarship theft, academic competition sabotage
+                    </div>
+                </div>
+                
+                <div class="channel-card vpn">
+                    <div class="channel-name">VPN Revenge C3</div>
+                    <div class="target-badge young-female">👩 Young Female</div>
+                    <div class="channel-details">Category: Revenge Stories | Status: Ready</div>
+                    <div class="schedule-item">
+                        <span>Official Launch (First Upload):</span>
+                        <span class="date-badge">Aug 20</span>
+                    </div>
+                    <div class="video-info">
+                        <span class="video-badge long">2 videos/day × 1hr each</span>
+                    </div>
+                    <div class="content-focus">
+                        <strong>Content Focus:</strong> Wedding party drama, bridesmaid betrayals, maid of honor revenge, engagement sabotage
+                    </div>
+                </div>
+                
+                <!-- Young Male Channels (3) -->
+                <div class="channel-card vpn">
+                    <div class="channel-name">VPN Revenge C4</div>
+                    <div class="target-badge young-male">👨 Young Male</div>
+                    <div class="channel-details">Category: Revenge Stories | Status: Ready</div>
+                    <div class="schedule-item">
+                        <span>Official Launch (First Upload):</span>
+                        <span class="date-badge">Aug 20</span>
+                    </div>
+                    <div class="video-info">
+                        <span class="video-badge short">2 videos/day × 20min each</span>
+                    </div>
+                    <div class="content-focus">
+                        <strong>Content Focus:</strong> Gaming tournament betrayals, streaming platform sabotage, YouTube channel drama, content creator wars
+                    </div>
+                </div>
+                
+                <div class="channel-card vpn">
+                    <div class="channel-name">VPN Revenge C5</div>
+                    <div class="target-badge young-male">👨 Young Male</div>
+                    <div class="channel-details">Category: Revenge Stories | Status: Ready</div>
+                    <div class="schedule-item">
+                        <span>Official Launch (First Upload):</span>
+                        <span class="date-badge">Aug 20</span>
+                    </div>
+                    <div class="video-info">
+                        <span class="video-badge short">2 videos/day × 20min each</span>
+                    </div>
+                    <div class="content-focus">
+                        <strong>Content Focus:</strong> Startup co-founder betrayals, crypto investment scams, app development theft, tech industry backstabbing
+                    </div>
+                </div>
+                
+                <div class="channel-card vpn">
+                    <div class="channel-name">VPN Revenge C6</div>
+                    <div class="target-badge young-male">👨 Young Male</div>
+                    <div class="channel-details">Category: Revenge Stories | Status: Ready</div>
+                    <div class="schedule-item">
+                        <span>Official Launch (First Upload):</span>
+                        <span class="date-badge">Aug 20</span>
+                    </div>
+                    <div class="video-info">
+                        <span class="video-badge long">1 video/day × 1hr each</span>
+                    </div>
+                    <div class="content-focus">
+                        <strong>Content Focus:</strong> Military service betrayals, police force corruption, firefighter brotherhood conflicts, first responder drama
+                    </div>
+                </div>
+                
+                <!-- Old Man Channels (4) -->
+                <div class="channel-card vpn">
+                    <div class="channel-name">VPN Revenge C7</div>
+                    <div class="target-badge old-man">👴 Old Man</div>
+                    <div class="channel-details">Category: Revenge Stories | Status: Ready</div>
+                    <div class="schedule-item">
+                        <span>Official Launch (First Upload):</span>
+                        <span class="date-badge">Aug 20</span>
+                    </div>
+                    <div class="video-info">
+                        <span class="video-badge long">1 video/day × 1hr each</span>
+                    </div>
+                    <div class="content-focus">
+                        <strong>Content Focus:</strong> Corporate executive betrayals, board member conspiracies, merger sabotage, stock market manipulation
+                    </div>
+                </div>
+                
+                <div class="channel-card vpn">
+                    <div class="channel-name">VPN Revenge C8</div>
+                    <div class="target-badge old-man">👴 Old Man</div>
+                    <div class="channel-details">Category: Revenge Stories | Status: Ready</div>
+                    <div class="schedule-item">
+                        <span>Official Launch (First Upload):</span>
+                        <span class="date-badge">Aug 20</span>
+                    </div>
+                    <div class="video-info">
+                        <span class="video-badge long">1 video/day × 1hr each</span>
+                    </div>
+                    <div class="content-focus">
+                        <strong>Content Focus:</strong> Real estate fraud, property developer scams, construction contractor betrayals, land deal backstabbing
+                    </div>
+                </div>
+                
+                <div class="channel-card vpn">
+                    <div class="channel-name">VPN Revenge C9</div>
+                    <div class="target-badge old-man">👴 Old Man</div>
+                    <div class="channel-details">Category: Revenge Stories | Status: Ready</div>
+                    <div class="schedule-item">
+                        <span>Official Launch (First Upload):</span>
+                        <span class="date-badge">Aug 20</span>
+                    </div>
+                    <div class="video-info">
+                        <span class="video-badge short">1 video/day × 20min each</span>
+                    </div>
+                    <div class="content-focus">
+                        <strong>Content Focus:</strong> Golf club politics, country club drama, exclusive society betrayals, yacht club conflicts
+                    </div>
+                </div>
+                
+                <div class="channel-card vpn">
+                    <div class="channel-name">VPN Revenge C10</div>
+                    <div class="target-badge old-man">👴 Old Man</div>
+                    <div class="channel-details">Category: Revenge Stories | Status: Ready</div>
+                    <div class="schedule-item">
+                        <span>Official Launch (First Upload):</span>
+                        <span class="date-badge">Aug 20</span>
+                    </div>
+                    <div class="video-info">
+                        <span class="video-badge short">1 video/day × 20min each</span>
+                    </div>
+                    <div class="content-focus">
+                        <strong>Content Focus:</strong> Professional association politics, trade union betrayals, industry veteran backstabbing, legacy business disputes
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Proxy Channels -->
+        <div class="channel-group proxy">
+            <div class="group-header proxy">
+                <span>🟠 New Proxy Revenge Channels (15 Total)</span>
+                <span>Gradual Launch: Aug 26 - Sep 9</span>
+            </div>
+            <div class="channels-grid">
+                <!-- Young Female Channels (3) -->
+                <div class="channel-card proxy">
+                    <div class="channel-name">Proxy Revenge C1</div>
+                    <div class="target-badge young-female">👩 Young Female</div>
+                    <div class="channel-details">Category: Revenge Stories | Status: Creating</div>
+                    <div class="schedule-item">
+                        <span>Channel Creation:</span>
+                        <span class="date-badge">Aug 19</span>
+                    </div>
+                    <div class="schedule-item">
+                        <span>Official Launch (First Upload):</span>
+                        <span class="date-badge">Aug 26</span>
+                    </div>
+                    <div class="video-info">
+                        <span class="video-badge long">2 videos/day × 1hr each</span>
+                    </div>
+                    <div class="content-focus">
+                        <strong>Content Focus:</strong> Office mean girls, female boss revenge, workplace harassment payback, corporate ladder climbing betrayals
+                    </div>
+                </div>
+                
+                <div class="channel-card proxy">
+                    <div class="channel-name">Proxy Revenge C2</div>
+                    <div class="target-badge young-female">👩 Young Female</div>
+                    <div class="channel-details">Category: Revenge Stories | Status: Creating</div>
+                    <div class="schedule-item">
+                        <span>Channel Creation:</span>
+                        <span class="date-badge">Aug 20</span>
+                    </div>
+                    <div class="schedule-item">
+                        <span>Official Launch (First Upload):</span>
+                        <span class="date-badge">Aug 27</span>
+                    </div>
+                    <div class="video-info">
+                        <span class="video-badge long">2 videos/day × 1hr each</span>
+                    </div>
+                    <div class="content-focus">
+                        <strong>Content Focus:</strong> Stepmother revenge, family vacation sabotage, holiday dinner drama, cousin rivalries, aunt-niece conflicts
+                    </div>
+                </div>
+                
+                <div class="channel-card proxy">
+                    <div class="channel-name">Proxy Revenge C3</div>
+                    <div class="target-badge young-female">👩 Young Female</div>
+                    <div class="channel-details">Category: Revenge Stories | Status: Creating</div>
+                    <div class="schedule-item">
+                        <span>Channel Creation:</span>
+                        <span class="date-badge">Aug 21</span>
+                    </div>
+                    <div class="schedule-item">
+                        <span>Official Launch (First Upload):</span>
+                        <span class="date-badge">Aug 28</span>
+                    </div>
+                    <div class="video-info">
+                        <span class="video-badge long">2 videos/day × 1hr each</span>
+                    </div>
+                    <div class="content-focus">
+                        <strong>Content Focus:</strong> Gym membership revenge, personal trainer betrayals, fitness class drama, wellness retreat conflicts
+                    </div>
+                </div>
+                
+                <!-- Young Male Channels (3) -->
+                <div class="channel-card proxy">
+                    <div class="channel-name">Proxy Revenge C4</div>
+                    <div class="target-badge young-male">👨 Young Male</div>
+                    <div class="channel-details">Category: Revenge Stories | Status: Creating</div>
+                    <div class="schedule-item">
+                        <span>Channel Creation:</span>
+                        <span class="date-badge">Aug 22</span>
+                    </div>
+                    <div class="schedule-item">
+                        <span>Official Launch (First Upload):</span>
+                        <span class="date-badge">Aug 29</span>
+                    </div>
+                    <div class="video-info">
+                        <span class="video-badge short">2 videos/day × 20min each</span>
+                    </div>
+                    <div class="content-focus">
+                        <strong>Content Focus:</strong> Car dealership scams, mechanic fraud, automotive enthusiast betrayals, racing team drama
+                    </div>
+                </div>
+                
+                <div class="channel-card proxy">
+                    <div class="channel-name">Proxy Revenge C5</div>
+                    <div class="target-badge young-male">👨 Young Male</div>
+                    <div class="channel-details">Category: Revenge Stories | Status: Creating</div>
+                    <div class="schedule-item">
+                        <span>Channel Creation:</span>
+                        <span class="date-badge">Aug 23</span>
+                    </div>
+                    <div class="schedule-item">
+                        <span>Official Launch (First Upload):</span>
+                        <span class="date-badge">Aug 30</span>
+                    </div>
+                    <div class="video-info">
+                        <span class="video-badge short">2 videos/day × 20min each</span>
+                    </div>
+                    <div class="content-focus">
+                        <strong>Content Focus:</strong> Freelance project theft, client payment scams, contractor betrayals, gig economy revenge
+                    </div>
+                </div>
+                
+                <div class="channel-card proxy">
+                    <div class="channel-name">Proxy Revenge C6</div>
+                    <div class="target-badge young-male">👨 Young Male</div>
+                    <div class="channel-details">Category: Revenge Stories | Status: Creating</div>
+                    <div class="schedule-item">
+                        <span>Channel Creation:</span>
+                        <span class="date-badge">Aug 24</span>
+                    </div>
+                    <div class="schedule-item">
+                        <span>Official Launch (First Upload):</span>
+                        <span class="date-badge">Aug 31</span>
+                    </div>
+                    <div class="video-info">
+                        <span class="video-badge short">2 videos/day × 20min each</span>
+                    </div>
+                    <div class="content-focus">
+                        <strong>Content Focus:</strong> Music band betrayals, artist management scams, record label fraud, concert promotion backstabbing
+                    </div>
+                </div>
+                
+                <!-- Old Man Channels (7) -->
+                <div class="channel-card proxy">
+                    <div class="channel-name">Proxy Revenge C7</div>
+                    <div class="target-badge old-man">👴 Old Man</div>
+                    <div class="channel-details">Category: Revenge Stories | Status: Creating</div>
+                    <div class="schedule-item">
+                        <span>Channel Creation:</span>
+                        <span class="date-badge">Aug 25</span>
+                    </div>
+                    <div class="schedule-item">
+                        <span>Official Launch (First Upload):</span>
+                        <span class="date-badge">Sep 1</span>
+                    </div>
+                    <div class="video-info">
+                        <span class="video-badge long">1 video/day × 1hr each</span>
+                    </div>
+                    <div class="content-focus">
+                        <strong>Content Focus:</strong> Medical insurance fraud, doctor malpractice revenge, hospital billing scams, healthcare system betrayals
+                    </div>
+                </div>
+                
+                <div class="channel-card proxy">
+                    <div class="channel-name">Proxy Revenge C8</div>
+                    <div class="target-badge old-man">👴 Old Man</div>
+                    <div class="channel-details">Category: Revenge Stories | Status: Creating</div>
+                    <div class="schedule-item">
+                        <span>Channel Creation:</span>
+                        <span class="date-badge">Aug 26</span>
+                    </div>
+                    <div class="schedule-item">
+                        <span>Official Launch (First Upload):</span>
+                        <span class="date-badge">Sep 2</span>
+                    </div>
+                    <div class="video-info">
+                        <span class="video-badge long">1 video/day × 1hr each</span>
+                    </div>
+                    <div class="content-focus">
+                        <strong>Content Focus:</strong> Nursing home abuse, elder care fraud, assisted living betrayals, senior service scams
+                    </div>
+                </div>
+                
+                <div class="channel-card proxy">
+                    <div class="channel-name">Proxy Revenge C9</div>
+                    <div class="target-badge old-man">👴 Old Man</div>
+                    <div class="channel-details">Category: Revenge Stories | Status: Creating</div>
+                    <div class="schedule-item">
+                        <span>Channel Creation:</span>
+                        <span class="date-badge">Aug 27</span>
+                    </div>
+                    <div class="schedule-item">
+                        <span>Official Launch (First Upload):</span>
+                        <span class="date-badge">Sep 3</span>
+                    </div>
+                    <div class="video-info">
+                        <span class="video-badge long">1 video/day × 1hr each</span>
+                    </div>
+                    <div class="content-focus">
+                        <strong>Content Focus:</strong> Pension fund theft, Social Security fraud, retirement account betrayals, financial advisor scams
+                    </div>
+                </div>
+                
+                <div class="channel-card proxy">
+                    <div class="channel-name">Proxy Revenge C10</div>
+                    <div class="target-badge old-man">👴 Old Man</div>
+                    <div class="channel-details">Category: Revenge Stories | Status: Creating</div>
+                    <div class="schedule-item">
+                        <span>Channel Creation:</span>
+                        <span class="date-badge">Aug 28</span>
+                    </div>
+                    <div class="schedule-item">
+                        <span>Official Launch (First Upload):</span>
+                        <span class="date-badge">Sep 4</span>
+                    </div>
+                    <div class="video-info">
+                        <span class="video-badge long">1 video/day × 1hr each</span>
+                    </div>
+                    <div class="content-focus">
+                        <strong>Content Focus:</strong> Lawyer betrayals, legal fee scams, court case manipulation, judge corruption revenge
+                    </div>
+                </div>
+                
+                <div class="channel-card proxy">
+                    <div class="channel-name">Proxy Revenge C11</div>
+                    <div class="target-badge old-man">👴 Old Man</div>
+                    <div class="channel-details">Category: Revenge Stories | Status: Creating</div>
+                    <div class="schedule-item">
+                        <span>Channel Creation:</span>
+                        <span class="date-badge">Aug 29</span>
+                    </div>
+                    <div class="schedule-item">
+                        <span>Official Launch (First Upload):</span>
+                        <span class="date-badge">Sep 5</span>
+                    </div>
+                    <div class="video-info">
+                        <span class="video-badge short">1 video/day × 20min each</span>
+                    </div>
+                    <div class="content-focus">
+                        <strong>Content Focus:</strong> Tax preparation fraud, accountant betrayals, bookkeeper theft, audit manipulation revenge
+                    </div>
+                </div>
+                
+                <div class="channel-card proxy">
+                    <div class="channel-name">Proxy Revenge C12</div>
+                    <div class="target-badge old-man">👴 Old Man</div>
+                    <div class="channel-details">Category: Revenge Stories | Status: Creating</div>
+                    <div class="schedule-item">
+                        <span>Channel Creation:</span>
+                        <span class="date-badge">Aug 30</span>
+                    </div>
+                    <div class="schedule-item">
+                        <span>Official Launch (First Upload):</span>
+                        <span class="date-badge">Sep 6</span>
+                    </div>
+                    <div class="video-info">
+                        <span class="video-badge short">1 video/day × 20min each</span>
+                    </div>
+                    <div class="content-focus">
+                        <strong>Content Focus:</strong> Home contractor scams, renovation betrayals, handyman fraud, repair service revenge
+                    </div>
+                </div>
+                
+                <div class="channel-card proxy">
+                    <div class="channel-name">Proxy Revenge C13</div>
+                    <div class="target-badge old-man">👴 Old Man</div>
+                    <div class="channel-details">Category: Revenge Stories | Status: Creating</div>
+                    <div class="schedule-item">
+                        <span>Channel Creation:</span>
+                        <span class="date-badge">Aug 31</span>
+                    </div>
+                    <div class="schedule-item">
+                        <span>Official Launch (First Upload):</span>
+                        <span class="date-badge">Sep 7</span>
+                    </div>
+                    <div class="video-info">
+                        <span class="video-badge short">1 video/day × 20min each</span>
+                    </div>
+                    <div class="content-focus">
+                        <strong>Content Focus:</strong> Travel agency scams, vacation rental fraud, cruise ship betrayals, tour guide revenge
+                    </div>
+                </div>
+                
+                <!-- Old Female Channel (1) -->
+                <div class="channel-card proxy">
+                    <div class="channel-name">Proxy Revenge C14</div>
+                    <div class="target-badge old-female">👵 Old Female</div>
+                    <div class="channel-details">Category: Revenge Stories | Status: Creating</div>
+                    <div class="schedule-item">
+                        <span>Channel Creation:</span>
+                        <span class="date-badge">Sep 1</span>
+                    </div>
+                    <div class="schedule-item">
+                        <span>Official Launch (First Upload):</span>
+                        <span class="date-badge">Sep 8</span>
+                    </div>
+                    <div class="video-info">
+                        <span class="video-badge short">1 video/day × 20min each</span>
+                    </div>
+                    <div class="content-focus">
+                        <strong>Content Focus:</strong> Mother-in-law revenge, grandmother betrayals, senior women's club drama, ladies auxiliary conflicts, widow group politics
+                    </div>
+                </div>
+                
+                <div class="channel-card proxy">
+                    <div class="channel-name">Proxy Revenge C15</div>
+                    <div class="target-badge old-man">👴 Old Man</div>
+                    <div class="channel-details">Category: Revenge Stories | Status: Creating</div>
+                    <div class="schedule-item">
+                        <span>Channel Creation:</span>
+                        <span class="date-badge">Sep 2</span>
+                    </div>
+                    <div class="schedule-item">
+                        <span>Official Launch (First Upload):</span>
+                        <span class="date-badge">Sep 9</span>
+                    </div>
+                    <div class="video-info">
+                        <span class="video-badge short">1 video/day × 20min each</span>
+                    </div>
+                    <div class="content-focus">
+                        <strong>Content Focus:</strong> Charity board betrayals, non-profit organization drama, volunteer group conflicts, community foundation revenge
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Channels -->
+        <div class="channel-group mobile">
+            <div class="group-header mobile">
+                <span>🔵 Mobile Revenge Channels (6 Total)</span>
+                <span>Weekly Launch: Aug 21 - Sep 11</span>
+            </div>
+            <div class="channels-grid">
+                <!-- Young Female Channels (2) -->
+                <div class="channel-card mobile">
+                    <div class="channel-name">Mobile Revenge C1</div>
+                    <div class="target-badge young-female">👩 Young Female</div>
+                    <div class="channel-details">Category: Revenge Stories | Status: Creating Week 1</div>
+                    <div class="schedule-item">
+                        <span>Channel Creation:</span>
+                        <span class="date-badge">Aug 21</span>
+                    </div>
+                    <div class="schedule-item">
+                        <span>Official Launch (First Upload):</span>
+                        <span class="date-badge">Aug 28</span>
+                    </div>
+                    <div class="video-info">
+                        <span class="video-badge long">2 videos/day × 1hr each</span>
+                    </div>
+                    <div class="content-focus">
+                        <strong>Content Focus:</strong> Mobile app dating revenge, social media stalking payback, phone privacy violations, text message betrayals
+                    </div>
+                </div>
+                
+                <div class="channel-card mobile">
+                    <div class="channel-name">Mobile Revenge C2</div>
+                    <div class="target-badge young-female">👩 Young Female</div>
+                    <div class="channel-details">Category: Revenge Stories | Status: Creating Week 1</div>
+                    <div class="schedule-item">
+                        <span>Channel Creation:</span>
+                        <span class="date-badge">Aug 21</span>
+                    </div>
+                    <div class="schedule-item">
+                        <span>Official Launch (First Upload):</span>
+                        <span class="date-badge">Aug 28</span>
+                    </div>
+                    <div class="video-info">
+                        <span class="video-badge long">2 videos/day × 1hr each</span>
+                    </div>
+                    <div class="content-focus">
+                        <strong>Content Focus:</strong> Instagram story revenge, TikTok drama exposés, Snapchat betrayals, WhatsApp group conflicts
+                    </div>
+                </div>
+                
+                <!-- Young Male Channels (2) -->
+                <div class="channel-card mobile">
+                    <div class="channel-name">Mobile Revenge C3</div>
+                    <div class="target-badge young-male">👨 Young Male</div>
+                    <div class="channel-details">Category: Revenge Stories | Status: Creating Week 1</div>
+                    <div class="schedule-item">
+                        <span>Channel Creation:</span>
+                        <span class="date-badge">Aug 21</span>
+                    </div>
+                    <div class="schedule-item">
+                        <span>Official Launch (First Upload):</span>
+                        <span class="date-badge">Aug 28</span>
+                    </div>
+                    <div class="video-info">
+                        <span class="video-badge short">2 videos/day × 20min each</span>
+                    </div>
+                    <div class="content-focus">
+                        <strong>Content Focus:</strong> Gaming mobile betrayals, cryptocurrency scams, trading app fraud, mobile gaming clan drama
+                    </div>
+                </div>
+                
+                <div class="channel-card mobile">
+                    <div class="channel-name">Mobile Revenge C4</div>
+                    <div class="target-badge young-male">👨 Young Male</div>
+                    <div class="channel-details">Category: Revenge Stories | Status: Creating Week 2</div>
+                    <div class="schedule-item">
+                        <span>Channel Creation:</span>
+                        <span class="date-badge">Aug 28</span>
+                    </div>
+                    <div class="schedule-item">
+                        <span>Official Launch (First Upload):</span>
+                        <span class="date-badge">Sep 4</span>
+                    </div>
+                    <div class="video-info">
+                        <span class="video-badge long">1 video/day × 1hr each</span>
+                    </div>
+                    <div class="content-focus">
+                        <strong>Content Focus:</strong> Mobile business app betrayals, delivery service scams, ride-share driver revenge, food app fraud
+                    </div>
+                </div>
+                
+                <!-- Old Man Channels (2) -->
+                <div class="channel-card mobile">
+                    <div class="channel-name">Mobile Revenge C5</div>
+                    <div class="target-badge old-man">👴 Old Man</div>
+                    <div class="channel-details">Category: Revenge Stories | Status: Creating Week 3</div>
+                    <div class="schedule-item">
+                        <span>Channel Creation:</span>
+                        <span class="date-badge">Sep 4</span>
+                    </div>
+                    <div class="schedule-item">
+                        <span>Official Launch (First Upload):</span>
+                        <span class="date-badge">Sep 11</span>
+                    </div>
+                    <div class="video-info">
+                        <span class="video-badge short">1 video/day × 20min each</span>
+                    </div>
+                    <div class="content-focus">
+                        <strong>Content Focus:</strong> Senior phone scams, mobile banking fraud, tech support betrayals, family tracking app violations
+                    </div>
+                </div>
+                
+                <div class="channel-card mobile">
+                    <div class="channel-name">Mobile Revenge C6</div>
+                    <div class="target-badge old-man">👴 Old Man</div>
+                    <div class="channel-details">Category: Revenge Stories | Status: Creating Week 4</div>
+                    <div class="schedule-item">
+                        <span>Channel Creation:</span>
+                        <span class="date-badge">Sep 11</span>
+                    </div>
+                    <div class="schedule-item">
+                        <span>Official Launch (First Upload):</span>
+                        <span class="date-badge">Sep 18</span>
+                    </div>
+                    <div class="video-info">
+                        <span class="video-badge short">1 video/day × 20min each</span>
+                    </div>
+                    <div class="content-focus">
+                        <strong>Content Focus:</strong> Healthcare app scams, prescription delivery fraud, telehealth betrayals, senior service app revenge
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Summary Table -->
+        <div class="summary-table">
+            <h2 style="color: #2c3e50; margin-bottom: 20px;">📊 Daily Upload Summary by Demographics</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Target Demographic</th>
+                        <th>Oxylabs Videos/Day</th>
+                        <th>VPN Videos/Day</th>
+                        <th>Proxy Videos/Day</th>
+                        <th>Mobile Videos/Day</th>
+                        <th>Total Videos/Day</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>👩 Young Female</strong></td>
+                        <td>6 (3×2)</td>
+                        <td>6 (3×2)</td>
+                        <td>6 (3×2)</td>
+                        <td>4 (2×2)</td>
+                        <td><strong>22 videos/day</strong></td>
+                    </tr>
+                    <tr>
+                        <td><strong>👨 Young Male</strong></td>
+                        <td>5 (2×2 + 1×1)</td>
+                        <td>5 (2×2 + 1×1)</td>
+                        <td>5 (2×2 + 1×1)</td>
+                        <td>3 (1×2 + 1×1)</td>
+                        <td><strong>18 videos/day</strong></td>
+                    </tr>
+                    <tr>
+                        <td><strong>👴 Old Man</strong></td>
+                        <td>4 (2×1 + 2×1)</td>
+                        <td>4 (2×1 + 2×1)</td>
+                        <td>11 (4×1 + 3×1)</td>
+                        <td>2 (2×1)</td>
+                        <td><strong>21 videos/day</strong></td>
+                    </tr>
+                    <tr>
+                        <td><strong>👵 Old Female</strong></td>
+                        <td>0</td>
+                        <td>0</td>
+                        <td>1 (1×1)</td>
+                        <td>0</td>
+                        <td><strong>1 video/day</strong></td>
+                    </tr>
+                    <tr class="total-row">
+                        <td><strong>TOTAL DAILY OUTPUT</strong></td>
+                        <td><strong>15 videos</strong></td>
+                        <td><strong>15 videos</strong></td>
+                        <td><strong>23 videos</strong></td>
+                        <td><strong>9 videos</strong></td>
+                        <td><strong>62 videos/day</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- Launch Timeline -->
+        <div style="margin-top: 40px; padding: 30px; background: linear-gradient(135deg, #2c3e50, #34495e); border-radius: 15px; color: white;">
+            <h2 style="color: white; margin-bottom: 20px;">🎯 Launch Timeline & Key Milestones</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
+                <div style="background: rgba(255,255,255,0.1); padding: 20px; border-radius: 10px;">
+                    <h3>📅 Today (Aug 19)</h3>
+                    <p>• Create all 10 Oxylabs channels<br>• Start creating Proxy channels (1/day)<br>• All revenge content categories ready</p>
+                </div>
+                <div style="background: rgba(255,255,255,0.1); padding: 20px; border-radius: 10px;">
+                    <h3>🚀 Aug 20</h3>
+                    <p>• Launch 20 channels (Oxylabs + VPN)<br>• 30 videos/day production begins<br>• All demographics targeting starts</p>
+                </div>
+                <div style="background: rgba(255,255,255,0.1); padding: 20px; border-radius: 10px;">
+                    <h3>🎬 Aug 26</h3>
+                    <p>• First Proxy channel launches<br>• Production scales to 32 videos/day<br>• Gradual proxy rollout begins</p>
+                </div>
+                <div style="background: rgba(255,255,255,0.1); padding: 20px; border-radius: 10px;">
+                    <h3>📱 Sep 18</h3>
+                    <p>• All 40 channels operational<br>• Peak production: 62 videos/day<br>• Full demographic coverage achieved</p>
+                </div>
+            </div>
+            
+            <div style="margin-top: 30px; padding: 20px; background: rgba(231, 76, 60, 0.2); border-radius: 10px;">
+                <h3 style="color: #e74c3c;">⚠️ Important Notes:</h3>
+                <ul style="margin-left: 20px; margin-top: 10px;">
+                    <li><strong>All channels focus on REVENGE category content</strong></li>
+                    <li><strong>Official Launch = First Video Upload Date</strong></li>
+                    <li><strong>Content tailored to specific demographics</strong></li>
+                    <li><strong>Young Female: 22 videos/day | Young Male: 18 videos/day</strong></li>
+                    <li><strong>Old Man: 21 videos/day | Old Female: 1 video/day</strong></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
